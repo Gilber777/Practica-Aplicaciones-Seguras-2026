@@ -4,7 +4,7 @@ from fastapi import FastAPI, HTTPException
 
 app = FastAPI(title="Aplicaciones Seguras UTP")
 
-
+# Esto es un comnetario de prueba para subir a github
 def build_catalog():
     with sqlite3.connect(":memory:") as database:
         database.execute("CREATE TABLE modulos (id INTEGER PRIMARY KEY, nombre TEXT)")
