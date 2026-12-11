@@ -8,6 +8,8 @@ WORKDIR /app
 COPY --from=builder /install /usr/local
 COPY app/ ./app/
 RUN useradd --system --uid 10001 app
+USER root
+RUN apt-get update && apt-get upgrade -y && rm -rf /var/lib/apt/lists/*
 USER app
 EXPOSE 8000
 CMD ["uvicorn", "app.main:app", "--host", "0.0.0.0", "--port", "8000"]
